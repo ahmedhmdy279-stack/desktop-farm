@@ -9,17 +9,22 @@
   <div id="world"></div>
 
   <div id="hud" class="hit">
-    <div class="farmname">🌾 مزرعتي</div>
+    <div class="hudhead" title="اسحب من هنا عشان تحرك اللوحة">
+      <span class="grip">⠿</span>
+      <div class="farmname">🌾 مزرعتي</div>
+      <button id="miniBtn" class="mini" title="تصغير / تكبير اللوحة">➖</button>
+    </div>
     <div class="hudrow">
-      <div class="stat small" id="lvlBox">⭐<b id="lvl">0</b></div>
+      <div class="stat small big-only" id="lvlBox">⭐<b id="lvl">0</b></div>
       <div class="stat" title="فلوسك"><span>🪙</span><b id="coins">0</b></div>
-      <div class="stat small" title="دخل المزرعة في الساعة (تقريباً)"><span>📈</span><b id="rate">0</b>/ساعة</div>
+      <div class="stat small big-only" title="دخل المزرعة في الساعة (تقريباً)"><span>📈</span><b id="rate">0</b>/ساعة</div>
+      <button id="autoBtn" class="btn auto" title="لم تلقائي: بيلم كل المنتجات لوحده">🧺 <span id="autoState">لم تلقائي</span></button>
       <button id="feedAll" class="btn feed hidden" title="أكّل كل الحيوانات الجعانة">🌽 أكّل الكل <small id="feedCost"></small></button>
       <button id="planBtn" class="btn plan" title="خطة التقاعد">📜<span id="planDot" class="dot hidden"></span></button>
       <button id="shopBtn" class="btn">🛒 السوق</button>
       <button id="menuBtn" class="btn ghost" title="إعدادات">⚙️</button>
     </div>
-    <div class="lvlbar"><i id="lvlFill"></i></div>
+    <div class="lvlbar big-only"><i id="lvlFill"></i></div>
   </div>
 
   <div id="menu" class="panel hit hidden">

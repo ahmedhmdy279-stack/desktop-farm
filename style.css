@@ -110,6 +110,22 @@ body.placing { cursor: crosshair; }
   text-shadow: 0 2px 2px rgba(0,0,0,.5); padding-top: 2px;
 }
 .hudrow { display: flex; align-items: center; gap: 8px; }
+.hudhead { display: flex; align-items: center; gap: 6px; cursor: move; }
+.hudhead .farmname { flex: 1; }
+.grip { opacity: .5; font-size: 14px; }
+.mini {
+  font: inherit; font-size: 11px; line-height: 1; cursor: pointer; color: #fff;
+  background: rgba(255,255,255,.12); border: none; border-radius: 6px; padding: 4px 6px;
+}
+.mini:hover { background: rgba(255,255,255,.25); }
+#hud.dragging { opacity: .85; cursor: move; }
+/* اللوحة المصغرة: الفلوس واللم التلقائي بس */
+#hud.mini .big-only, #hud.mini .farmname, #hud.mini #planBtn, #hud.mini #shopBtn, #hud.mini #menuBtn { display: none; }
+#hud.mini .hudhead { order: 2; }
+#hud.mini { flex-direction: row; align-items: center; padding: 4px 6px; }
+#hud.mini #autoState { display: none; }
+.btn.auto { background: #6d4c41; box-shadow: 0 3px 0 #3e2723; }
+.btn.auto.on { background: #2e7d32; box-shadow: 0 3px 0 #1b5e20; animation: pulse 1.6s ease-in-out infinite; }
 .lvlbar { height: 5px; background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden; }
 .lvlbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd54f, #ff9800); transition: width .6s; }
 #coins { display: inline-block; }

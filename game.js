@@ -457,7 +457,7 @@ function ambient(dt, night) {
 // ---------- التفاعل مع الماوس (عشان الديسكتوب يفضل شغال) ----------
 let interactive = null;
 function setInteractive(v, force) {
-  if (placing || dragging) v = true;
+  if (placing || dragging || hudDrag) v = true;
   if (v === interactive && !force) return;
   interactive = v;
   window.farm?.setInteractive(v);
@@ -507,6 +507,17 @@ function tick(now) {
     place(el, a.x, a.y);
   }
 
+  // لم تلقائي (زرار 🧺): بيلم كل اللي على الأرض كل ثانية ونص
+  if (S.autoCollect) {
+    autoTimer += dt;
+    if (autoTimer > 1.5 && S.products.length) {
+      autoTimer = 0;
+      const batch = [...S.products];
+      for (const p of batch) collect(p, true);
+      if (batch.some(p => !p.gold)) SFX.collect(1);
+      if (batch.some(p => p.gold)) SFX.gold();
+    }
+  }
   // مساعدين
   if (S.up.farmer) {
     farmerTimer += dt;
@@ -798,7 +809,71 @@ function closePopups() { $('popup').classList.add('hidden'); $('menu').classList
 function togglePanel(id) {
   for (const p of ['shop', 'plan', 'menu', 'popup']) if (p !== id) $(p).classList.add('hidden');
   $(id).classList.toggle('hidden');
+  requestAnimationFrame(() => positionPanel($(id))); // بعد ما المحتوى يترسم
 }
+
+// ---------- لوحة السكور: تتسحب وتتصغر ----------
+let autoTimer = 0, hudDrag = null;
+const hud = $('hud');
+// اللوحات (السوق، الخطة، الإعدادات) بتفتح جنب اللوحة أياً كان مكانها
+function positionPanel(el) {
+  if (el.classList.contains('hidden')) return;
+  const h = hud.getBoundingClientRect();
+  const pw = el.offsetWidth, ph = el.offsetHeight;
+  el.style.right = 'auto'; el.style.bottom = 'auto';
+  el.style.left = clamp(h.right - pw, 8, W() - pw - 8) + 'px';
+  el.style.top = (h.top - ph - 10 >= 8 ? h.top - ph - 10 : Math.min(h.bottom + 10, H() - ph - 8)) + 'px';
+}
+function applyHud() {
+  hud.classList.toggle('mini', !!S.hud?.mini);
+  $('miniBtn').textContent = S.hud?.mini ? '➕' : '➖';
+  $('autoBtn').classList.toggle('on', !!S.autoCollect);
+  $('autoState').textContent = S.autoCollect ? 'شغال' : 'لم تلقائي';
+  if (S.hud && S.hud.x != null) {
+    const r = hud.getBoundingClientRect();
+    hud.style.right = 'auto'; hud.style.bottom = 'auto';
+    hud.style.left = clamp(S.hud.x, 0, W() - r.width) + 'px';
+    hud.style.top = clamp(S.hud.y, 0, H() - r.height) + 'px';
+  }
+  for (const p of ['shop', 'plan', 'menu']) positionPanel($(p));
+}
+hud.querySelector('.hudhead').addEventListener('mousedown', (e) => {
+  if (e.button !== 0 || e.target.closest('button')) return;
+  e.preventDefault();
+  const r = hud.getBoundingClientRect();
+  hudDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+  hud.classList.add('dragging');
+  setInteractive(true, true);
+});
+window.addEventListener('mousemove', (e) => {
+  if (!hudDrag) return;
+  S.hud = { ...(S.hud || {}), x: e.clientX - hudDrag.dx, y: e.clientY - hudDrag.dy };
+  applyHud();
+});
+window.addEventListener('mouseup', (e) => {
+  if (!hudDrag) return;
+  hudDrag = null; hud.classList.remove('dragging');
+  setInteractive(!!e.target.closest('.hit'), true);
+  save();
+});
+// دبل كليك على اسم المزرعة يرجّع اللوحة مكانها الأصلي
+hud.querySelector('.hudhead').addEventListener('dblclick', () => {
+  S.hud = { mini: !!S.hud?.mini };
+  hud.style.left = hud.style.top = ''; hud.style.right = '12px'; hud.style.bottom = '12px';
+  applyHud(); save();
+});
+$('miniBtn').onclick = () => {
+  S.hud = { ...(S.hud || {}), mini: !S.hud?.mini };
+  if (S.hud.mini) for (const p of ['shop', 'plan', 'menu', 'popup']) $(p).classList.add('hidden');
+  applyHud(); save();
+};
+$('autoBtn').onclick = () => {
+  S.autoCollect = !S.autoCollect;
+  autoTimer = 99; // يلم فوراً أول ما يتشغل
+  toast(S.autoCollect ? '🧺 اللم التلقائي شغال — كل حاجة هتتلم لوحدها' : '🧺 اللم التلقائي اتقفل', 2500);
+  SFX.pet(); applyHud(); save();
+};
+window.addEventListener('resize', applyHud);
 $('shopBtn').onclick = () => { togglePanel('shop'); renderShop(); };
 $('planBtn').onclick = () => { togglePanel('plan'); renderPlan(); };
 $('feedAll').onclick = feedAll;
@@ -849,6 +924,7 @@ for (const a of S.animals) {
 }
 for (const p of S.products) makeProductEl(p);
 updateHud();
+applyHud();
 checkPlan();
 save();
 setInteractive(false, true);
