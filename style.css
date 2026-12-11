@@ -64,6 +64,18 @@ body.placing { cursor: crosshair; }
 @keyframes leg { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
 .ent.a-duck:hover .wing { animation: flapw .18s ease-in-out 4 alternate; transform-origin: 34px 34px; }
 @keyframes flapw { to { transform: rotate(-22deg); } }
+/* الفراخ: راس بتهز وهي ماشية، ونقر في الأرض وهي واقفة */
+.ent.a-chicken.walking .face { animation: henWalk .3s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+.ent.a-chicken.walking .face.flip { animation-name: henWalkFlip; }
+@keyframes henWalk { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-3px) rotate(3deg); } }
+@keyframes henWalkFlip { from { transform: scaleX(-1) translateY(0) rotate(-3deg); } to { transform: scaleX(-1) translateY(-3px) rotate(3deg); } }
+.ent.a-chicken:not(.walking):not(.sleeping) .face { animation: peck 2.6s ease-in-out infinite; transform-origin: 60% 85%; }
+.ent.a-chicken:not(.walking):not(.sleeping) .face.flip { animation-name: peckFlip; }
+@keyframes peck { 0%,70%,100% { transform: rotate(0); } 78%,92% { transform: rotate(-24deg); } 85% { transform: rotate(-12deg); } }
+@keyframes peckFlip { 0%,70%,100% { transform: scaleX(-1) rotate(0); } 78%,92% { transform: scaleX(-1) rotate(-24deg); } 85% { transform: scaleX(-1) rotate(-12deg); } }
+.ent.a-chicken.walking .leg1 { animation: leg .3s ease-in-out infinite alternate; transform-origin: 31px 49px; }
+.ent.a-chicken.walking .leg2 { animation: leg .3s ease-in-out infinite alternate-reverse; transform-origin: 40px 49px; }
+.ent.a-chicken:hover .wing { animation: flapw .15s ease-in-out 4 alternate; transform-origin: 32px 36px; }
 .product.p-duck:not(.gold) { filter: drop-shadow(0 0 6px rgba(160,220,255,.9)) hue-rotate(160deg) saturate(.7) brightness(1.08); }
 @keyframes bob{ from { translate: 0 0; } to { translate: 0 -4px; } }
 

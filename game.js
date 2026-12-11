@@ -34,10 +34,41 @@ function duckSVG(variant = 0) {
   </svg>`;
 }
 
+// فراخ بالجسم كله — فرخة بني، فرخة بيضا، وديك ملوّن
+function chickenSVG(variant = 0) {
+  const v = variant % 3;
+  const P = [
+    { body: '#c8743a', body2: '#9c5424', wing: '#8a4a1f', tail: '#6e3a18', head: '#cf7d42' },   // بني
+    { body: '#fdfcf7', body2: '#e6e2d6', wing: '#ece8dc', tail: '#e0dbcd', head: '#ffffff' },   // أبيض
+    { body: '#e0662a', body2: '#b8461a', wing: '#7a2e12', tail: '#1f5c4a', head: '#f08a3a' },   // ديك
+  ][v];
+  const rooster = v === 2;
+  const tail = rooster
+    ? `<path d="M46 30 Q56 4 66 14 Q60 16 58 26 Z" fill="#163f33"/><path d="M47 31 Q62 8 70 22 Q62 22 56 32 Z" fill="${P.tail}"/>
+       <path d="M48 33 Q64 18 68 34 Q60 30 54 36 Z" fill="#2b7a5f"/><path d="M45 28 Q50 12 58 12 Q52 18 52 28 Z" fill="#d4a017"/>`
+    : `<path d="M46 32 Q54 14 62 20 Q60 28 52 38 Z" fill="${P.tail}"/><path d="M48 33 Q58 22 62 30 Q58 34 52 39 Z" fill="${P.body2}"/>`;
+  return `<svg class="hen-svg" viewBox="0 0 72 64" width="1.3em" height="1.15em" aria-hidden="true">
+    <defs><radialGradient id="cb${v}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="${P.body}"/><stop offset="1" stop-color="${P.body2}"/></radialGradient></defs>
+    <ellipse cx="36" cy="60" rx="18" ry="3" fill="rgba(0,0,0,.18)"/>
+    <g class="legs" stroke="#f2a20c" stroke-width="3" stroke-linecap="round" fill="none">
+      <path class="leg1" d="M31 49 L30 58 M30 58 L25 59 M30 58 L33 59"/><path class="leg2" d="M40 49 L41 58 M41 58 L36 59 M41 58 L44 59"/></g>
+    ${tail}
+    <path d="M16 30 Q14 52 36 52 Q54 52 54 36 Q54 26 44 26 L26 26 Q18 24 16 30 Z" fill="url(#cb${v})"/>
+    <path class="wing" d="M30 34 Q42 28 50 36 Q46 46 34 45 Q28 41 30 34 Z" fill="${P.wing}" opacity=".9"/>
+    <path d="M34 38 Q41 36 46 40 M33 41 Q40 40 45 43" stroke="rgba(0,0,0,.15)" stroke-width="1.2" fill="none"/>
+    <path d="M14 30 Q12 20 18 13 L26 15 Q24 24 26 30 Z" fill="${P.head}"/>
+    <circle cx="19" cy="13" r="8" fill="${P.head}"/>
+    <path d="M13 6 Q14 0 17 4 Q19 -1 21 4 Q24 0 25 6 ${rooster ? 'Q29 4 26 10' : ''} Q20 8 13 8 Z" fill="#e53935" ${rooster ? 'transform="translate(0,-1) scale(1.05)"' : ''}/>
+    <path d="M12 12 L4 14.5 L12 17 Z" fill="#f2a20c"/>
+    <path d="M13 17 Q11 24 15 24 Q17 22 16 17 Z" fill="#e53935"/>
+    <circle cx="17" cy="11.5" r="2.1" fill="#1b1b1b"/><circle cx="16.4" cy="10.8" r=".8" fill="#fff"/>
+  </svg>`;
+}
+
 // ---------- الكتالوج ----------
 // price: سعر أول واحدة وكل واحدة بعدها بتغلى 15% • hunger: كام دقيقة لحد ما يجوع خالص
 const ANIMALS = {
-  chicken: { name: 'فرخة',      plural: 'الفراخ',  emoji: '🐔', size: 40, price: 25,    product: '🥚', pname: 'بيضة',  pplural: 'بيض',  value: 4,    every: 20,  speed: 38, hunger: 40 },
+  chicken: { name: 'فرخة',      plural: 'الفراخ',  emoji: '🐔', size: 46, price: 25,    product: '🥚', pname: 'بيضة',  pplural: 'بيض',  value: 4,    every: 20,  speed: 38, hunger: 40, sprite: chickenSVG },
   duck:    { name: 'بطة',       plural: 'البط',    emoji: '🦆', size: 46, price: 70,    product: '🥚', pname: 'بيضة بط', pplural: 'بيض بط', value: 10, every: 30, speed: 30, hunger: 45, sprite: duckSVG },
   rabbit:  { name: 'أرنب',      plural: 'الأرانب', emoji: '🐇', size: 38, price: 150,   product: '🥕', pname: 'جزر',   pplural: 'جزر',  value: 18,   every: 35,  speed: 60, hunger: 40 },
   sheep:   { name: 'خروف',      plural: 'الخرفان', emoji: '🐑', size: 48, price: 300,   product: '🧶', pname: 'صوف',   pplural: 'صوف',  value: 30,   every: 45,  speed: 22, hunger: 55 },

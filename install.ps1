@@ -102,13 +102,15 @@ if (-not (Test-Path $exe)) {
 # ---------- 5) اختصارات ----------
 $ws = New-Object -ComObject WScript.Shell
 function MakeLnk($path, $argsExtra, $desc) {
-  $l = $ws.CreateShortcut($path)
+  # WScript ما بيعرفش يحفظ بأسماء عربي — نحفظ باسم إنجليزي مؤقت وبعدين نغير الاسم
+  $tmp = Join-Path (Split-Path $path) ("farm-tmp-" + [guid]::NewGuid().ToString('N').Substring(0, 8) + '.lnk')
+  $l = $ws.CreateShortcut($tmp)
   $l.TargetPath = $exe
   $l.Arguments = "`"$App`" $argsExtra".Trim()
   $l.WorkingDirectory = $App
   $l.IconLocation = (Join-Path $App 'farm.ico') + ',0'
-  $l.Description = $desc
   $l.Save()
+  Move-Item -LiteralPath $tmp -Destination $path -Force
 }
 $desk = [Environment]::GetFolderPath('Desktop')
 $mainLnk = Join-Path $desk "$($cfg.farmName).lnk"
