@@ -54,8 +54,8 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 ## الإعدادات: `farm.config.json`
 ```json
 {
-  "farmName": "مزرعة المهندس أحمد الشربيني",
-  "ownerCall": "يا باشمهندس أحمد",
+  "farmName": "مزرعة الحاج محمود",
+  "ownerCall": "يا حاج محمود",
   "slogan": "خطة التقاعد — بعد ما الـ AI يستبدلنا 🤖🐔",
   "signs": { "eggs": "بيض بلدي طازة 🥚", "noAI": "ممنوع دخول الـ AI 🤖" },
   "wallpaper": true, "startWithWindows": true, "notifications": true, "sound": true

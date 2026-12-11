@@ -5,7 +5,7 @@ description: سطّب مزرعة الديسكتوب — يسألك تسميها 
 You are installing **Desktop Farm** for the person on this Windows machine. Speak Egyptian Arabic, warm and a little funny.
 
 1. Greet them in one line, then ask with AskUserQuestion (they can always type their own answer in "Other"):
-   - Their name, and how the farm should call them in messages (e.g. «يا باشمهندس أحمد»، «يا حاج»، «يا كبير»).
+   - Their name, and how the farm should call them in messages (e.g. «يا باشمهندس»، «يا حاج»، «يا كبير»).
    - The farm name for the big wooden sign (suggest «مزرعة <title> <name>» style options built from their answer).
    - The slogan under the name (default «خطة التقاعد — بعد ما الـ AI يستبدلنا 🤖🐔», offer 1–2 funny alternatives).
    - Options (multiSelect): make the Windows wallpaper the farm, start with Windows, Windows notifications, sounds.

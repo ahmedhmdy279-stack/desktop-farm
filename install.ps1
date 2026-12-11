@@ -52,7 +52,7 @@ if (-not (Test-Path $cfgPath)) {
     Copy-Item (Join-Path $Src 'farm.config.example.json') $cfgPath
   } else {
     Say 'شوية أسئلة صغيرة عشان نجهز مزرعتك:' 'Cyan'
-    $owner = Ask 'اسمك إيه؟' 'أحمد'
+    $owner = Ask 'اسمك إيه؟' 'محمود'
     $farm  = Ask 'اسم المزرعة (هيتكتب على اليافطة الكبيرة)' "مزرعة $owner"
     $call  = Ask 'المزرعة تناديك إزاي في الرسايل؟' "يا $owner"
     $slogan = Ask 'الشعار تحت الاسم' 'خطة التقاعد — بعد ما الـ AI يستبدلنا 🤖🐔'
