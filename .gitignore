@@ -1,0 +1,5 @@
+node_modules/
+# إعدادات كل واحد بتاعته (المثبّت بيعملها) — المثال في farm.config.example.json
+farm.config.json
+*.log
+*.zip

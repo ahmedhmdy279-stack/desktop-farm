@@ -1,0 +1,19 @@
+{
+  "farmName": "مزرعة الحاج محمود",
+  "ownerName": "محمود",
+  "ownerCall": "يا حاج محمود",
+  "slogan": "خطة التقاعد — بعد ما الـ AI يستبدلنا 🤖🐔",
+  "signs": {
+    "eggs": "بيض بلدي طازة 🥚",
+    "noAI": "ممنوع دخول الـ AI 🤖",
+    "meetings": "الفراخ أهم من الميتنجات",
+    "pond": "ممنوع الصيد… إلا للبط 🦆",
+    "scarecrow": "فزّاعة الـ AI 🤖"
+  },
+  "wallpaper": true,
+  "startWithWindows": true,
+  "notifications": true,
+  "sound": true,
+  "aiJokes": true,
+  "startCoins": 40
+}

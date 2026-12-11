@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>مزرعة المهندس أحمد الشربيني</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="world"></div>
+
+  <div id="hud" class="hit">
+    <div class="farmname">🌾 مزرعة المهندس أحمد الشربيني</div>
+    <div class="hudrow">
+      <div class="stat small" id="lvlBox">⭐<b id="lvl">0</b></div>
+      <div class="stat" title="فلوسك"><span>🪙</span><b id="coins">0</b></div>
+      <div class="stat small" title="دخل المزرعة في الساعة (تقريباً)"><span>📈</span><b id="rate">0</b>/ساعة</div>
+      <button id="feedAll" class="btn feed hidden" title="أكّل كل الحيوانات الجعانة">🌽 أكّل الكل <small id="feedCost"></small></button>
+      <button id="planBtn" class="btn plan" title="خطة التقاعد">📜<span id="planDot" class="dot hidden"></span></button>
+      <button id="shopBtn" class="btn">🛒 السوق</button>
+      <button id="menuBtn" class="btn ghost" title="إعدادات">⚙️</button>
+    </div>
+    <div class="lvlbar"><i id="lvlFill"></i></div>
+  </div>
+
+  <div id="menu" class="panel hit hidden">
+    <button data-act="stats">📊 إحصائيات المزرعة</button>
+    <button data-act="sound">🔊 الصوت: <b id="soundState"></b></button>
+    <button data-act="notif">🔔 الإشعارات: <b id="notifState"></b></button>
+    <button data-act="testnotif">📨 ابعتلي إشعار تجربة</button>
+    <button data-act="hide">🙈 إخفاء (ارجع بـ Ctrl+Alt+F)</button>
+    <button data-act="reset">🧨 ابدأ من الأول</button>
+    <button data-act="quit">🚪 خروج</button>
+  </div>
+
+  <div id="plan" class="panel hit hidden">
+    <div class="shop-head">
+      <h2>📜 خطة التقاعد</h2>
+      <button class="btn ghost close">✕</button>
+    </div>
+    <div class="plan-sub">الخطة الرسمية لما الـ AI ياخد شغلنا 🤖 — كل خطوة ليها مكافأة</div>
+    <div id="planList"></div>
+  </div>
+
+  <div id="shop" class="panel hit hidden">
+    <div class="shop-head">
+      <h2>🛒 سوق المزرعة</h2>
+      <button id="shopClose" class="btn ghost">✕</button>
+    </div>
+    <div class="tabs">
+      <button data-tab="animals" class="active">🐄 حيوانات</button>
+      <button data-tab="decor">🌳 زينة</button>
+      <button data-tab="upgrades">⭐ ترقيات</button>
+    </div>
+    <div id="shopList"></div>
+  </div>
+
+  <div id="popup" class="panel hit hidden"></div>
+  <div id="toast" class="hidden"></div>
+  <div id="combo" class="hidden"></div>
+  <div id="placeHint" class="hidden">اضغط في أي مكان عشان تحطها — Esc للإلغاء</div>
+
+  <script src="game.js"></script>
+</body>
+</html>
